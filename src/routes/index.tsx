@@ -1,24 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { PubHome } from "@/components/PubHome";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  component: PubHome,
+  head: () => ({
+    meta: [
+      { title: "J. Reilly's — Traditional Irish Pub in Kingsbury, London" },
+      {
+        name: "description",
+        content:
+          "J. Reilly's is a heritage Irish pub in Kingsbury Circle, London. Guinness, hearty Irish fare, live trad music, sports and good craic. Reserve a table today.",
+      },
+      { property: "og:title", content: "J. Reilly's — Traditional Irish Pub, Kingsbury" },
+      {
+        property: "og:description",
+        content: "Traditional Irish fare & good craic in the heart of Kingsbury. Live music, sports and a perfectly poured pint.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+  }),
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
