@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo.jpg.asset.json";
+import logo from "@/assets/logo.jpg";
 
 const links = [
   { href: "#about", label: "About" },
@@ -29,9 +29,12 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         <a href="#top" className="flex items-center gap-3 min-w-0">
           <img
-            src={logo.url}
+            src={logo}
             alt="J. Reilly's"
             className="h-11 w-11 rounded-full object-cover ring-2 ring-gold/60 shrink-0"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
           <span className="font-display text-xl sm:text-2xl text-gold truncate tracking-wide">
             J. Reilly's
