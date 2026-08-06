@@ -2,10 +2,10 @@ import { useState } from "react";
 import { FadeIn } from "@/components/FadeIn";
 import { CelticDivider, CelticKnot } from "@/components/CelticKnot";
 import { Navbar } from "@/components/Navbar";
-import logo from "@/assets/logo.jpg.asset.json";
-import pub1 from "@/assets/pub1.webp.asset.json";
-import pub2 from "@/assets/pub2.webp.asset.json";
-import pub3 from "@/assets/pub3.webp.asset.json";
+import logo from "@/assets/logo.jpg";
+import pub1 from "@/assets/pub1.webp";
+import pub2 from "@/assets/pub2.webp";
+import pub3 from "@/assets/pub3.webp";
 
 const hours = [
   ["Monday", "3:00 pm – 11:30 pm"],
@@ -57,7 +57,7 @@ const events = [
   { day: "Sundays", title: "Pub Quiz Night", desc: "Teams of up to six. Prizes, pints and craic from 7pm.", icon: "🍀" },
 ];
 
-const gallery = [pub1.url, pub2.url, pub3.url];
+const gallery = [pub1, pub2, pub3];
 
 export function PubHome() {
   return (
@@ -80,15 +80,18 @@ function Hero() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${pub1.url})` }}
+        style={{ backgroundImage: `url(${pub1})` }}
       />
       <div className="absolute inset-0 hero-vignette" />
       <div className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-20">
         <FadeIn>
           <img
-            src={logo.url}
+            src={logo}
             alt="J. Reilly's Irish Pub"
             className="mx-auto h-40 w-40 sm:h-48 sm:w-48 rounded-full object-cover ring-4 ring-gold/60 shadow-2xl mb-8"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </FadeIn>
         <FadeIn delay={150}>
@@ -144,9 +147,11 @@ function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <FadeIn>
             <img
-              src={pub3.url}
+              src={pub3}
               alt="Inside J. Reilly's"
               className="rounded-sm shadow-2xl ring-1 ring-gold/20 w-full h-[28rem] object-cover"
+              loading="lazy"
+              decoding="async"
             />
           </FadeIn>
           <FadeIn delay={150}>
@@ -273,8 +278,10 @@ function Gallery() {
               <div className="overflow-hidden rounded-sm ring-1 ring-gold/20 group">
                 <img
                   src={src}
-                  alt={`J. Reilly's ${i + 1}`}
+                  alt={`J. Reilly's pub photo ${i + 1}`}
                   className="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </FadeIn>
@@ -401,7 +408,7 @@ function Footer() {
       <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <img src={logo.url} alt="J. Reilly's" className="h-12 w-12 rounded-full ring-2 ring-gold/60" />
+            <img src={logo} alt="J. Reilly's" className="h-12 w-12 rounded-full ring-2 ring-gold/60" loading="lazy" decoding="async" />
             <span className="font-display text-2xl text-gold">J. Reilly's</span>
           </div>
           <p className="font-serif italic text-cream/70">Traditional Irish Fare & Good Craic in the heart of Kingsbury.</p>
